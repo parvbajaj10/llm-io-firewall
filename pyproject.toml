@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm-io-firewall"
+dynamic = ["version"]
+description = "A runtime policy layer for LLM inputs, outputs and tool calls: secret/PII egress control, unsafe-output-rendering guards, and tool-argument allowlists. SDK-agnostic, zero runtime deps."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "Parv Bajaj" }]
+keywords = ["llm-security", "ai-security", "prompt-injection", "guardrails", "dlp", "data-loss-prevention", "owasp-llm-top-10", "tool-calling"]
+classifiers = ["Programming Language :: Python :: 3", "Topic :: Security"]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-cov>=5", "ruff>=0.6"]
+
+[project.urls]
+Homepage = "https://github.com/parvbajaj10/llm-io-firewall"
+
+[tool.setuptools.dynamic]
+version = { attr = "llm_io_firewall.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+[tool.ruff.lint.per-file-ignores]
+"src/llm_io_firewall/detectors.py" = ["E501"]
